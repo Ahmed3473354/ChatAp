@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>لعبة السرعة</title>
+
+<style>
+body{
+    text-align:center;
+    font-family:Arial;
+    background:#222;
+    color:white;
+}
+
+#box{
+    width:60px;
+    height:60px;
+    background:red;
+    position:absolute;
+    display:none;
+    cursor:pointer;
+}
+
+#score{
+    font-size:25px;
+}
+</style>
+
+</head>
+<body>
+
+<h1>اضرب المربع الأحمر بسرعة!</h1>
+<p id="score">النقاط: 0</p>
+
+<div id="box"></div>
+
+<script>
+
+let score = 0
+let box = document.getElementById("box")
+let scoreText = document.getElementById("score")
+
+function moveBox(){
+
+    let x = Math.random() * (window.innerWidth - 60)
+    let y = Math.random() * (window.innerHeight - 60)
+
+    box.style.left = x + "px"
+    box.style.top = y + "px"
+
+    box.style.display = "block"
+
+}
+
+box.onclick = function(){
+
+    score++
+    scoreText.innerHTML = "النقاط: " + score
+
+    box.style.display = "none"
+
+    setTimeout(moveBox , 500)
+
+}
+
+setInterval(moveBox , 1500)
+
+</script>
+
+</body>
+</html>
